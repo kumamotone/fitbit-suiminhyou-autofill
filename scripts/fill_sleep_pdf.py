@@ -17,7 +17,7 @@ from reportlab.lib import colors
 from reportlab.pdfgen import canvas
 
 
-# Template tuning values measured from /Users/kumamoto/Downloads/suiminhyou.pdf thumbnail.
+# Template tuning values measured from suiminhyou.pdf thumbnail.
 # Coordinates are in source-image pixels (3000 x 2121) for easier visual tuning.
 IMG_W = 3000
 IMG_H = 2121
@@ -57,7 +57,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--template-pdf",
         type=Path,
-        default=Path("/Users/kumamoto/Downloads/suiminhyou.pdf"),
+        default=Path("suiminhyou.pdf"),
         help="Base PDF template path",
     )
     p.add_argument(

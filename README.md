@@ -12,22 +12,22 @@ Fitbit Takeout の睡眠ログから、睡眠表 PDF に以下を自動オーバ
 
 - https://www.somnology.com/files/medias/pdf/suiminhyou.pdf
 
-ダウンロード後、例えば次の場所に置きます。
+ダウンロード後、このリポジトリのルート（`README.md` と同じ階層）に配置します。
 
-- `/Users/kumamoto/Downloads/suiminhyou.pdf`
+- `suiminhyou.pdf`
 
 ## 2. Fitbit Takeout の配置
 
-Takeout データをこのリポジトリ配下に置きます。
+Takeout データもこのリポジトリ配下に置きます。
 
-- `/Users/kumamoto/Dev/SleepTracker/Takeout`
+- `Takeout/`
 
 この中の `Fitbit/Global Export Data/sleep-*.json` を使用します。
 
 ## 3. 依存ライブラリのインストール
 
 ```bash
-cd /Users/kumamoto/Dev/SleepTracker
+cd SleepTracker
 python3 -m venv .venv
 .venv/bin/python -m pip install reportlab pypdf
 ```
@@ -35,10 +35,10 @@ python3 -m venv .venv
 ## 4. 2週間分を1枚出力
 
 ```bash
-cd /Users/kumamoto/Dev/SleepTracker
+cd SleepTracker
 .venv/bin/python scripts/fill_sleep_pdf.py \
   --takeout-dir Takeout \
-  --template-pdf /Users/kumamoto/Downloads/suiminhyou.pdf \
+  --template-pdf suiminhyou.pdf \
   --start-date 2026-02-16 \
   --output-pdf output/suiminhyou_2026-02-16.pdf
 ```
@@ -50,10 +50,10 @@ cd /Users/kumamoto/Dev/SleepTracker
 例: 過去24か月分を生成
 
 ```bash
-cd /Users/kumamoto/Dev/SleepTracker
+cd SleepTracker
 .venv/bin/python scripts/fill_sleep_pdf.py \
   --takeout-dir Takeout \
-  --template-pdf /Users/kumamoto/Downloads/suiminhyou.pdf \
+  --template-pdf suiminhyou.pdf \
   --batch-months 24 \
   --batch-output-dir output/batch_24m
 ```
@@ -61,7 +61,7 @@ cd /Users/kumamoto/Dev/SleepTracker
 ## 6. 複数PDFを1枚に結合
 
 ```bash
-cd /Users/kumamoto/Dev/SleepTracker
+cd SleepTracker
 .venv/bin/python scripts/merge_sleep_pdfs.py \
   --input-dir output/batch_24m \
   --output-pdf output/suiminhyou_24m_merged.pdf
