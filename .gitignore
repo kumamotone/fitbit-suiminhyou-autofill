@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data / generated outputs
+Takeout/
+output/
+.tmpthumb/
+suiminhyou_page0.png
